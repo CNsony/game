@@ -1,0 +1,84 @@
+<view class="store {{themeClass}}">
+
+  <!-- 顶栏 -->
+  <view class="top-bar">
+    <view class="back-btn" bindtap="goHome">←</view>
+    <view class="title">
+      <text class="title-icon">{{level.icon}}</text>
+      <text class="title-name">{{level.name}}</text>
+    </view>
+    <view class="coin gold">💰 {{coinBalance}}</view>
+  </view>
+
+  <!-- 场景背景 -->
+  <view class="scene-stage" style="background-image: url('{{level.scene.bgImage}}');">
+
+    <!-- NPC + 对话气泡 -->
+    <view class="npc-wrap" bindtap="onTapNpc">
+      <image class="npc-avatar" src="{{level.scene.npcImage}}" mode="aspectFit"></image>
+      <view wx:if="{{currentLine}}" class="npc-bubble">{{currentLine}}</view>
+    </view>
+
+    <!-- 柜台（点击进选卡） -->
+    <view class="counter" bindtap="onTapCounter">
+      <view class="counter-glow"></view>
+      <view class="counter-text">{{level.scene.counterText}}</view>
+      <view class="counter-arrow">▼ 点击柜台 ▼</view>
+    </view>
+
+    <!-- 环境提示文字 -->
+    <view class="ambient-hint">{{level.scene.ambientHint}}</view>
+  </view>
+
+  <!-- 底栏：广告/工具 -->
+  <view class="bottom-bar">
+    <view
+      class="ad-btn {{adWatchedToday >= 3 ? 'disabled' : ''}}"
+      bindtap="onWatchAd"
+    >
+      <text class="ad-icon">📺</text>
+      <text>看广告领50金币 ({{adWatchedToday}}/3)</text>
+    </view>
+    <view class="tool-btn" bindtap="onTapTool">
+      <text class="tool-icon">{{currentTool.icon}}</text>
+      <text class="tool-name">{{currentTool.name}}</text>
+    </view>
+  </view>
+
+  <!-- 工具面板 -->
+  <view wx:if="{{showToolPanel}}" class="tool-mask" bindtap="closeToolPanel">
+    <view class="tool-panel" catchtap="">
+      <view class="panel-title">选择工具</view>
+      <block wx:for="{{toolList}}" wx:key="level">
+        <view
+          class="tool-row {{item.unlocked ? '' : 'locked'}} {{item.level === currentToolLevel ? 'current' : ''}}"
+          data-level="{{item.level}}"
+          bindtap="onSelectTool"
+        >
+          <text class="tool-row-icon">{{item.icon}}</text>
+          <view class="tool-row-info">
+            <view class="tool-row-name">{{item.name}}</view>
+            <view class="tool-row-cost muted" wx:if="{{!item.unlocked}}">需 {{item.upgradeCost}} 金币升级</view>
+          </view>
+          <view wx:if="{{!item.unlocked && canAfford[item.level]}}" class="tool-row-action" catchtap="onUpgradeTool" data-level="{{item.level}}">升级</view>
+          <view wx:elif="{{item.level === currentToolLevel}}" class="tool-row-check gold">✓</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 解锁仪式弹窗 -->
+  <view wx:if="{{showUnlockCeremony}}" class="unlock-veil">
+    <view class="unlock-title">恭喜跨越阶级</view>
+    <view class="unlock-subtitle">— {{newLevel.name}} —</view>
+    <view class="unlock-icon">{{newLevel.icon}}</view>
+    <view class="unlock-reward gold">+ {{newLevel.unlockReward}} 金币</view>
+    <view class="unlock-bubble">
+      <text>{{newNpcLine}}</text>
+    </view>
+    <view class="unlock-actions">
+      <view class="btn-primary" bindtap="enterNewLevel">进入 {{newLevel.shortTitle}}</view>
+      <view class="btn-secondary" bindtap="dismissUnlock">稍后</view>
+    </view>
+  </view>
+</view>

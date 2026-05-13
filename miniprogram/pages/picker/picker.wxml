@@ -1,0 +1,63 @@
+<view class="picker {{themeClass}}">
+
+  <!-- 顶栏 -->
+  <view class="top-bar">
+    <view class="back-btn" bindtap="goBack">←</view>
+    <view class="title">
+      <text class="title-icon">{{level.icon}}</text>
+      <text class="title-name">{{level.name}}</text>
+    </view>
+    <view class="coin gold">💰 {{coinBalance}}</view>
+  </view>
+
+  <!-- 保底进度 -->
+  <view class="pity-row">
+    <text class="pity-label">保底进度</text>
+    <view class="pity-dots">
+      <view wx:for="{{pityDots}}" wx:key="*this" class="dot {{item ? 'filled' : ''}} {{guaranteeCounter >= 5 ? 'pulse' : ''}}"></view>
+    </view>
+    <text class="pity-tip {{guaranteeCounter >= 10 ? 'danger' : (guaranteeCounter >= 5 ? 'gold' : 'muted')}}">{{pityText}}</text>
+  </view>
+
+  <!-- 常驻卡片网格 -->
+  <view class="section-title">常驻刮卡</view>
+  <view class="cards-grid">
+    <block wx:for="{{regularCards}}" wx:key="id">
+      <view
+        class="card {{item.affordable ? '' : 'unaffordable'}} {{item.shaking ? 'shake' : ''}}"
+        style="--accent: {{item.themeAccent}}"
+        data-id="{{item.id}}"
+        bindtap="onTapCard"
+      >
+        <view class="card-tag">{{item.playTag}}</view>
+        <view class="card-icon">{{item.themeIcon}}</view>
+        <view class="card-name">{{item.name}}</view>
+        <view class="card-price gold">💰 {{item.price}}</view>
+        <view class="card-meta muted">最高 {{item.maxPrize}}</view>
+        <view class="card-rtp muted">RTP {{item.rtpPct}}%</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 传说卡 -->
+  <view wx:if="{{legendaryCard}}" class="section-title gold">★ 限定传说 ★</view>
+  <view
+    wx:if="{{legendaryCard}}"
+    class="legend-card legendary-glow {{legendaryCard.disabled ? 'disabled' : ''}}"
+    data-id="{{legendaryCard.id}}"
+    bindtap="onTapLegendary"
+  >
+    <view class="legend-left">
+      <text class="legend-icon">{{legendaryCard.themeIcon}}</text>
+    </view>
+    <view class="legend-mid">
+      <view class="legend-name">{{legendaryCard.name}}</view>
+      <view class="legend-meta">最高奖 {{legendaryCard.maxPrize}} · {{legendaryCard.available ? '今日剩余 1 张' : '明日再来'}}</view>
+    </view>
+    <view class="legend-price gold">💰 {{legendaryCard.price}}</view>
+  </view>
+
+  <view class="footer-tip muted">
+    点击卡片立即购买并开始刮 · 余额不足无法购买
+  </view>
+</view>

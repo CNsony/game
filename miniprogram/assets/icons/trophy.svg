@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="trophyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="100%" stop-color="#B8860B"/>
+    </linearGradient>
+  </defs>
+  <!-- 奖杯主体 -->
+  <path d="M14,8 L34,8 L33,24 Q33,30 24,30 Q15,30 15,24 Z" fill="url(#trophyGrad)" stroke="#8B6914" stroke-width="1.5"/>
+  <!-- 左右把手 -->
+  <path d="M14,12 Q6,12 6,18 Q6,22 12,22" fill="none" stroke="#8B6914" stroke-width="2.5"/>
+  <path d="M34,12 Q42,12 42,18 Q42,22 36,22" fill="none" stroke="#8B6914" stroke-width="2.5"/>
+  <!-- 杯柄 -->
+  <rect x="22" y="30" width="4" height="6" fill="#8B6914"/>
+  <!-- 杯座 -->
+  <rect x="14" y="36" width="20" height="6" rx="1" fill="#8B6914"/>
+  <!-- 星星 -->
+  <text x="24" y="22" text-anchor="middle" font-size="14" fill="#8B6914">★</text>
+</svg>

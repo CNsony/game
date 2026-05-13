@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+  <!-- 都会绅士：燕尾服、银发、蝴蝶领结、优雅 -->
+  <!-- 燕尾服 -->
+  <path d="M25,210 L25,240 L175,240 L175,210 Q150,155 100,155 Q50,155 25,210 Z" fill="#0A0608"/>
+  <!-- 礼服领翻 -->
+  <path d="M70,160 L100,200 L70,205 L65,165 Z" fill="#1A1208"/>
+  <path d="M130,160 L100,200 L130,205 L135,165 Z" fill="#1A1208"/>
+  <!-- 衬衫胸 -->
+  <path d="M85,165 L100,200 L115,165 Z" fill="#FFFFFF"/>
+  <!-- 蝴蝶结领结 -->
+  <path d="M80,158 L95,165 L80,172 Z" fill="#FFD700"/>
+  <path d="M120,158 L105,165 L120,172 Z" fill="#FFD700"/>
+  <rect x="95" y="162" width="10" height="8" fill="#B8860B"/>
+  <!-- 胸花 -->
+  <circle cx="78" cy="185" r="5" fill="#FF6B6B"/>
+  <circle cx="76" cy="183" r="2" fill="#FFD700"/>
+  <!-- 颈部 -->
+  <rect x="88" y="135" width="24" height="25" fill="#E8C5A0"/>
+  <!-- 脸 -->
+  <ellipse cx="100" cy="100" rx="46" ry="52" fill="#E8C5A0"/>
+  <!-- 银发（向后梳） -->
+  <path d="M54,85 Q58,55 100,50 Q142,55 146,85 Q140,72 100,68 Q60,72 54,85 Z" fill="#D5D5D5"/>
+  <!-- 鬓角 -->
+  <path d="M52,90 Q50,110 56,118" fill="none" stroke="#A0A0A0" stroke-width="3"/>
+  <path d="M148,90 Q150,110 144,118" fill="none" stroke="#A0A0A0" stroke-width="3"/>
+  <!-- 八字胡 -->
+  <path d="M88,128 Q85,134 78,135" fill="none" stroke="#C0C0C0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M112,128 Q115,134 122,135" fill="none" stroke="#C0C0C0" stroke-width="3" stroke-linecap="round"/>
+  <!-- 耳朵 -->
+  <ellipse cx="54" cy="103" rx="5" ry="9" fill="#E8C5A0"/>
+  <ellipse cx="146" cy="103" rx="5" ry="9" fill="#E8C5A0"/>
+  <!-- 眉毛（浓眉） -->
+  <path d="M73,85 Q83,80 92,85" stroke="#A0A0A0" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M108,85 Q117,80 127,85" stroke="#A0A0A0" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- 单片眼镜 (右眼) -->
+  <circle cx="118" cy="100" r="14" fill="rgba(255,215,0,0.08)" stroke="#FFD700" stroke-width="2"/>
+  <line x1="132" y1="100" x2="142" y2="92" stroke="#FFD700" stroke-width="1"/>
+  <!-- 眼睛 -->
+  <circle cx="82" cy="100" r="3" fill="#3D2A12"/>
+  <circle cx="118" cy="100" r="3" fill="#3D2A12"/>
+  <!-- 鼻 -->
+  <path d="M100,108 L96,124 L100,128 L104,124 Z" fill="#D5A585"/>
+  <!-- 嘴（神秘微笑） -->
+  <path d="M88,140 Q100,144 112,140" fill="none" stroke="#1A1208" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- 下巴 -->
+  <path d="M90,148 Q100,152 110,148" fill="none" stroke="#C0976C" stroke-width="1.2"/>
+</svg>

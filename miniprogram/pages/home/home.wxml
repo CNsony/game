@@ -1,0 +1,147 @@
+<view class="home {{themeClass}}">
+  <!-- 顶栏 -->
+  <view class="top-bar">
+    <view class="user">
+      <view class="avatar">{{avatarEmoji}}</view>
+      <view class="user-info">
+        <view class="nickname">{{nickname}}</view>
+        <view class="user-sub muted">Lv.{{toolLevel}} · {{toolName}}</view>
+      </view>
+    </view>
+    <view class="settings-btn" bindtap="onTapReset">
+      <text>⟲</text>
+    </view>
+  </view>
+
+  <!-- 资产大字 -->
+  <view class="balance-block">
+    <view class="balance-label muted">余额</view>
+    <view class="balance-num">
+      <text class="coin-icon">💰</text>
+      <text class="num gold">{{coinBalance}}</text>
+    </view>
+  </view>
+
+  <!-- 当前关卡 -->
+  <view class="card current-level-card">
+    <view class="card-label muted">当前所在</view>
+    <view class="level-row">
+      <text class="level-icon">{{currentLevel.icon}}</text>
+      <view class="level-text">
+        <view class="level-name">{{currentLevel.name}}</view>
+        <view class="level-meta muted">Lv.{{currentLevel.order}}</view>
+      </view>
+    </view>
+    <view class="enter-btn" bindtap="onEnterStore">
+      <text>进入店铺 →</text>
+    </view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="card stats-card">
+    <view class="card-label muted">📈 我的战绩</view>
+    <view class="stats-grid">
+      <view class="stat-cell">
+        <view class="stat-num">{{stats.totalScratched}}</view>
+        <view class="stat-label muted">累计刮卡</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-num gold">{{stats.totalWon}}</view>
+        <view class="stat-label muted">累计中奖</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-num">{{stats.winRate}}%</view>
+        <view class="stat-label muted">胜率</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-num gold">{{stats.maxSingleWon}}</view>
+        <view class="stat-label muted">单次最大</view>
+      </view>
+    </view>
+    <!-- 胜率细分（饼图替代：用色块条） -->
+    <view wx:if="{{stats.winRateTotal > 0}}" class="tier-bar">
+      <view class="tier-seg tier-jackpot" style="width: {{stats.tierPct.jackpot}}%"></view>
+      <view class="tier-seg tier-big" style="width: {{stats.tierPct.big}}%"></view>
+      <view class="tier-seg tier-normal" style="width: {{stats.tierPct.normal}}%"></view>
+      <view class="tier-seg tier-near" style="width: {{stats.tierPct.nearMiss}}%"></view>
+      <view class="tier-seg tier-lose" style="width: {{stats.tierPct.lose}}%"></view>
+    </view>
+    <view wx:if="{{stats.winRateTotal > 0}}" class="tier-legend">
+      <view class="legend-item"><view class="dot tier-jackpot"></view>金奖 {{stats.tiers.jackpot}}</view>
+      <view class="legend-item"><view class="dot tier-big"></view>大奖 {{stats.tiers.big}}</view>
+      <view class="legend-item"><view class="dot tier-normal"></view>小奖 {{stats.tiers.normal}}</view>
+      <view class="legend-item"><view class="dot tier-near"></view>近失 {{stats.tiers.nearMiss}}</view>
+      <view class="legend-item"><view class="dot tier-lose"></view>未中 {{stats.tiers.lose}}</view>
+    </view>
+  </view>
+
+  <!-- 解锁进度 -->
+  <view wx:if="{{unlockProgress}}" class="card unlock-card">
+    <view class="card-label">🔓 解锁下一关</view>
+    <view class="unlock-target">
+      <text class="next-icon">{{unlockProgress.nextLevelIcon}}</text>
+      <text class="next-name">{{unlockProgress.nextLevelName}}</text>
+    </view>
+    <view class="progress-row">
+      <text class="progress-label">累计中奖</text>
+      <text class="progress-val">{{unlockProgress.totalWonNow}} / {{unlockProgress.totalWonNeed}}</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{unlockProgress.totalWonPctPx}}%"></view>
+    </view>
+    <view class="progress-row">
+      <text class="progress-label">顶价卡已购</text>
+      <text class="progress-val">{{unlockProgress.topCountNow}} / {{unlockProgress.topCountNeed}}</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{unlockProgress.topCountPctPx}}%"></view>
+    </view>
+    <!-- v2.3: 单次大奖门槛（运气门槛） -->
+    <view wx:if="{{unlockProgress.hasSingleWonGate}}" class="progress-row">
+      <text class="progress-label">最高单中 🍀</text>
+      <text class="progress-val">{{unlockProgress.maxSingleWonNow}} / {{unlockProgress.maxSingleWonNeed}}</text>
+    </view>
+    <view wx:if="{{unlockProgress.hasSingleWonGate}}" class="progress-bar">
+      <view class="progress-fill" style="width: {{unlockProgress.maxSingleWonPctPx}}%"></view>
+    </view>
+    <view wx:if="{{unlockProgress.canUnlock}}" class="unlock-ready">✨ 已达解锁条件，回店铺触发！</view>
+  </view>
+
+  <view wx:else class="card max-level-card">
+    <view class="max-text">🏆 您已通关所有关卡，期待新内容上线！</view>
+  </view>
+
+  <!-- 省份风云榜入口 -->
+  <view class="card lb-entry" bindtap="onTapLeaderboard">
+    <view class="lb-left">
+      <text class="lb-icon">🏆</text>
+      <view class="lb-text">
+        <view class="lb-title">省份风云榜</view>
+        <view class="lb-sub muted">看你家乡排第几名</view>
+      </view>
+    </view>
+    <text class="lb-arrow gold">→</text>
+  </view>
+
+  <!-- 关卡导航 -->
+  <view class="level-nav">
+    <view class="card-label muted">🌍 关卡导航</view>
+    <view class="nav-list">
+      <block wx:for="{{allLevels}}" wx:key="id">
+        <view
+          class="nav-item {{item.unlocked ? '' : 'locked'}} {{item.id === currentLevel.id ? 'current' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onSwitchLevel"
+        >
+          <text class="nav-icon">{{item.icon}}</text>
+          <view class="nav-name">{{item.shortTitle}}</view>
+          <view wx:if="{{!item.unlocked}}" class="nav-lock">🔒</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="footer-tip muted">
+    *本游戏所有金币仅供娱乐，不可兑换真实货币
+  </view>
+</view>

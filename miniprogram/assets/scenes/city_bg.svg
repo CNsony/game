@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E0E2A"/>
+      <stop offset="50%" stop-color="#1A1A3E"/>
+      <stop offset="100%" stop-color="#2D2D5C"/>
+    </linearGradient>
+    <linearGradient id="floorC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3E3E6E"/>
+      <stop offset="100%" stop-color="#1A1A2E"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- 夜空 -->
+  <rect width="750" height="700" fill="url(#nightSky)"/>
+
+  <!-- 月亮 -->
+  <circle cx="650" cy="120" r="40" fill="#FFF8E0" opacity="0.85"/>
+  <circle cx="640" cy="115" r="36" fill="#1A1A3E"/>
+
+  <!-- 远处楼宇剪影 -->
+  <rect x="0" y="280" width="60" height="320" fill="#0A0A1E"/>
+  <rect x="60" y="220" width="80" height="380" fill="#0E0E22"/>
+  <rect x="140" y="260" width="50" height="340" fill="#0A0A1E"/>
+  <rect x="190" y="180" width="90" height="420" fill="#0E0E22"/>
+  <rect x="280" y="240" width="70" height="360" fill="#0A0A1E"/>
+  <rect x="500" y="200" width="100" height="400" fill="#0E0E22"/>
+  <rect x="600" y="260" width="60" height="340" fill="#0A0A1E"/>
+  <rect x="660" y="220" width="90" height="380" fill="#0E0E22"/>
+
+  <!-- 楼宇灯窗 -->
+  <g fill="#FFE89C" opacity="0.85">
+    <rect x="80" y="280" width="8" height="12"/>
+    <rect x="100" y="280" width="8" height="12"/>
+    <rect x="80" y="320" width="8" height="12"/>
+    <rect x="100" y="340" width="8" height="12"/>
+    <rect x="220" y="240" width="10" height="14"/>
+    <rect x="250" y="240" width="10" height="14"/>
+    <rect x="220" y="280" width="10" height="14"/>
+    <rect x="250" y="320" width="10" height="14"/>
+    <rect x="220" y="380" width="10" height="14"/>
+    <rect x="540" y="260" width="12" height="16"/>
+    <rect x="560" y="260" width="12" height="16"/>
+    <rect x="540" y="300" width="12" height="16"/>
+    <rect x="560" y="340" width="12" height="16"/>
+    <rect x="540" y="400" width="12" height="16"/>
+    <rect x="680" y="280" width="10" height="14"/>
+    <rect x="710" y="260" width="10" height="14"/>
+    <rect x="680" y="320" width="10" height="14"/>
+    <rect x="710" y="360" width="10" height="14"/>
+  </g>
+
+  <!-- 地面 -->
+  <rect y="700" width="750" height="300" fill="url(#floorC)"/>
+
+  <!-- 彩票店主体（玻璃幕墙风） -->
+  <rect x="120" y="380" width="510" height="380" fill="#2A2A4A" stroke="#00D9FF" stroke-width="3"/>
+  <rect x="130" y="390" width="490" height="40" fill="#1A1A2E"/>
+
+  <!-- 霓虹招牌 -->
+  <rect x="200" y="395" width="350" height="32" fill="none" stroke="#FF00CC" stroke-width="2"/>
+  <text x="375" y="420" text-anchor="middle" font-size="22" font-weight="bold" fill="#FF00CC" font-family="sans-serif">★ FORTUNE LOTTERY ★</text>
+
+  <!-- 玻璃门窗 -->
+  <rect x="150" y="450" width="160" height="280" fill="#0E2E4E" stroke="#00D9FF" stroke-width="2" opacity="0.7"/>
+  <line x1="230" y1="450" x2="230" y2="730" stroke="#00D9FF" stroke-width="1" opacity="0.5"/>
+
+  <!-- 旋转门 -->
+  <rect x="320" y="450" width="110" height="310" fill="#1A1A2E" stroke="#FFD700" stroke-width="3"/>
+  <line x1="375" y1="450" x2="375" y2="760" stroke="#FFD700" stroke-width="2"/>
+
+  <rect x="440" y="450" width="160" height="280" fill="#0E2E4E" stroke="#00D9FF" stroke-width="2" opacity="0.7"/>
+  <line x1="520" y1="450" x2="520" y2="730" stroke="#00D9FF" stroke-width="1" opacity="0.5"/>
+
+  <!-- 霓虹光晕 -->
+  <ellipse cx="375" cy="410" rx="200" ry="20" fill="#FF00CC" opacity="0.2" filter="url(#glow)"/>
+  <ellipse cx="375" cy="600" rx="280" ry="60" fill="#00D9FF" opacity="0.1" filter="url(#glow)"/>
+
+  <!-- 地面反光 -->
+  <rect y="760" width="750" height="6" fill="#FF00CC" opacity="0.3"/>
+  <rect y="780" width="750" height="2" fill="#00D9FF" opacity="0.4"/>
+
+  <!-- 街边小元素：邮箱 -->
+  <rect x="50" y="700" width="30" height="50" fill="#FFD700"/>
+  <rect x="55" y="710" width="20" height="6" fill="#1A1A2E"/>
+
+  <!-- 路灯 -->
+  <rect x="680" y="600" width="4" height="160" fill="#444466"/>
+  <circle cx="682" cy="595" r="10" fill="#FFE89C"/>
+  <circle cx="682" cy="595" r="20" fill="#FFE89C" opacity="0.3"/>
+</svg>

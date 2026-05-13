@@ -1,0 +1,237 @@
+<view class="page">
+
+  <!-- 顶栏 -->
+  <view class="top-bar">
+    <view class="back-btn" bindtap="goBack">←</view>
+    <view class="title">
+      <text class="title-name">{{ticketName}}</text>
+      <text class="title-price gold">· {{ticketPrice}}金币</text>
+    </view>
+    <view class="balance gold">💰{{coinBalance}}</view>
+  </view>
+
+  <!-- 票面区域：奖励层用 WXML 渲染（绕开 type=2d 双 canvas 叠层 bug） -->
+  <view class="canvas-container" id="canvasBox">
+
+    <!-- 奖励层 (WXML) -->
+    <view class="reward-layer">
+      <view class="ticket-face-head">
+        <view class="ticket-face-title">{{ticketName}}</view>
+        <view class="ticket-face-meta">票价 {{ticketPrice}} · 最高奖 {{ticketMaxPrize}}</view>
+        <view class="ticket-face-serial">№ {{ticketNo}} · {{periodNo}}</view>
+      </view>
+
+      <!-- 三同号 / 传说票 -->
+      <view wx:if="{{rewardLayout === 'triple' || rewardLayout === 'legendary'}}" class="reward-triple">
+        <view wx:for="{{resultLayout.symbols}}" wx:key="index" class="triple-cell {{rewardLayout === 'legendary' ? 'triple-cell-legendary' : ''}}">
+          <text>{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 数字对对 -->
+      <view wx:elif="{{rewardLayout === 'pair'}}" class="reward-pair">
+        <view class="pair-section-label">我的号码</view>
+        <view class="pair-row">
+          <view wx:for="{{resultLayout.myNumbers}}" wx:key="index" wx:for-item="n" wx:for-index="i" class="pair-cell">
+            <text class="pair-num">{{n}}</text>
+            <text class="pair-prize {{resultLayout.myPrizes[i] > 0 ? 'has-prize' : ''}}">{{resultLayout.myPrizes[i] > 0 ? '¥' + resultLayout.myPrizes[i] : '—'}}</text>
+          </view>
+        </view>
+        <view class="pair-section-label">中奖号码</view>
+        <view class="pair-row">
+          <view wx:for="{{resultLayout.winNumbers}}" wx:key="index" class="pair-cell pair-cell-win">
+            <text class="pair-num">{{item}}</text>
+          </view>
+        </view>
+        <view class="pair-summary {{resultLayout.wonAmount > 0 ? 'win' : ''}}">
+          {{resultLayout.wonAmount > 0 ? '匹配 ' + resultLayout.matchedCount + ' 对 ¥' + resultLayout.wonAmount : '未匹配'}}
+        </view>
+      </view>
+
+      <!-- 倍率刮刮 -->
+      <view wx:elif="{{rewardLayout === 'multiplier'}}" class="reward-multi">
+        <view wx:for="{{resultLayout.rows}}" wx:key="index" class="multi-row">
+          <view class="multi-base">
+            <text class="multi-label">基础奖</text>
+            <text class="multi-value">¥{{item.base}}</text>
+          </view>
+          <text class="multi-x">×</text>
+          <view class="multi-mult {{item.multiplier === 5 ? 'multi-x5' : ''}}">
+            <text class="multi-label">倍率</text>
+            <text class="multi-value">×{{item.multiplier}}</text>
+          </view>
+        </view>
+        <view class="multi-summary {{resultLayout.wonAmount > 0 ? 'win' : ''}}">
+          总计 ¥{{resultLayout.totalPrize}}{{resultLayout.hasX5 ? ' (×5 翻倍触发)' : ''}}
+        </view>
+      </view>
+
+      <!-- v2.3: 卡通玩法 symbol_match -->
+      <view wx:elif="{{rewardLayout === 'symbol_match'}}" class="reward-symbol">
+        <view class="sym-head">
+          <text class="sym-head-label">中奖图符</text>
+          <text class="sym-head-target">{{resultLayout.targetSymbol}}</text>
+        </view>
+        <view class="sym-grid">
+          <view wx:for="{{resultLayout.cells}}" wx:key="index" class="sym-cell {{item.symbol === resultLayout.targetSymbol ? 'sym-cell-hit' : ''}}">
+            <text class="sym-cell-symbol">{{item.symbol}}</text>
+            <text class="sym-cell-prize {{item.prize > 0 && item.symbol === resultLayout.targetSymbol ? 'has-prize' : ''}}">¥{{item.prize}}</text>
+          </view>
+        </view>
+        <view class="sym-summary {{resultLayout.wonAmount > 0 ? 'win' : ''}}">
+          {{resultLayout.wonAmount > 0 ? '命中 ' + resultLayout.hitCount + ' 个 共 ¥' + resultLayout.wonAmount : '未命中'}}
+        </view>
+      </view>
+
+      <!-- v2.3: 比大小 bigger -->
+      <view wx:elif="{{rewardLayout === 'bigger'}}" class="reward-bigger">
+        <view class="big-header">
+          <text class="big-col big-col-label">局</text>
+          <text class="big-col big-col-label">我的</text>
+          <text class="big-col big-col-label">对手</text>
+          <text class="big-col big-col-label">奖金</text>
+        </view>
+        <view wx:for="{{resultLayout.games}}" wx:key="index" class="big-row big-row-{{item.result}}">
+          <text class="big-col big-no">第{{index + 1}}局</text>
+          <text class="big-col big-me">{{item.me}}</text>
+          <text class="big-col big-vs">vs</text>
+          <text class="big-col big-op">{{item.opponent}}</text>
+          <text class="big-col big-prize">
+            <text wx:if="{{item.result === 'win'}}" class="has-prize">+¥{{item.prize}}</text>
+            <text wx:elif="{{item.result === 'tie'}}" class="tie">平</text>
+            <text wx:else class="lose">输</text>
+          </text>
+        </view>
+        <view class="big-summary {{resultLayout.wonAmount > 0 ? 'win' : ''}}">
+          {{resultLayout.wonAmount > 0 ? '胜 ' + resultLayout.winRounds + ' 局 共 ¥' + resultLayout.wonAmount : '未取胜'}}
+        </view>
+      </view>
+
+      <!-- v2.3: 凑数 sum_target -->
+      <view wx:elif="{{rewardLayout === 'sum_target'}}" class="reward-sum">
+        <view class="sum-head">
+          <text class="sum-head-label">目标数</text>
+          <text class="sum-head-target">{{resultLayout.target}}</text>
+        </view>
+        <view wx:for="{{resultLayout.rows}}" wx:key="index" class="sum-row {{item.isWin ? 'sum-row-win' : ''}}">
+          <text class="sum-no">第{{index + 1}}行</text>
+          <view class="sum-eq">
+            <text class="sum-num">{{item.a}}</text>
+            <text class="sum-op">+</text>
+            <text class="sum-num">{{item.b}}</text>
+            <text class="sum-op">=</text>
+            <text class="sum-result {{item.isWin ? 'sum-result-win' : ''}}">{{item.sum}}</text>
+          </view>
+          <text class="sum-prize">
+            <text wx:if="{{item.isWin}}" class="has-prize">¥{{item.prize}}</text>
+            <text wx:else>—</text>
+          </text>
+        </view>
+        <view class="sum-summary {{resultLayout.wonAmount > 0 ? 'win' : ''}}">
+          {{resultLayout.wonAmount > 0 ? '命中 ' + resultLayout.winRows + ' 行 共 ¥' + resultLayout.wonAmount : '未命中'}}
+        </view>
+      </view>
+
+      <!-- v2.3: 玩法说明 + 中奖结果区（始终显示在底部） -->
+      <view class="ticket-face-foot">
+        <view class="ticket-face-rule">{{playRule}}</view>
+        <view wx:if="{{isRevealed}}" class="ticket-face-result {{wonAmount > 0 ? 'result-win' : 'result-lose'}}">
+          中奖结果：
+          <text wx:if="{{wonAmount > 0}}" class="gold">¥{{wonAmount}}</text>
+          <text wx:else>未中奖</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 涂层 canvas -->
+    <canvas
+      type="2d"
+      id="scratchCanvas"
+      class="scratch-layer"
+      disable-scroll="true"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindtouchcancel="onTouchEnd"
+    ></canvas>
+
+    <!-- 进度指示器 -->
+    <view wx:if="{{!isRevealed}}" class="hint-tip {{hintFading ? 'hint-fade' : ''}}">手指滑动刮开涂层</view>
+  </view>
+
+  <!-- 底栏 -->
+  <view class="bottom-bar">
+    <view class="progress">
+      <text class="progress-label">已刮开 {{scratchProgress}}%</text>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{scratchProgress}}%"></view>
+      </view>
+    </view>
+    <view class="tool-switch" bindtap="toggleToolPanel">
+      <text class="tool-icon">{{currentTool.icon}}</text>
+      <text class="tool-name">{{currentTool.name}}</text>
+      <text class="tool-arrow">▾</text>
+    </view>
+  </view>
+
+  <!-- 工具切换浮层 -->
+  <view wx:if="{{showToolPanel}}" class="tool-mask" bindtap="toggleToolPanel">
+    <view class="tool-panel" catchtap="">
+      <view class="panel-title">切换工具</view>
+      <block wx:for="{{toolList}}" wx:key="level">
+        <view
+          class="tool-row {{item.unlocked ? '' : 'locked'}} {{item.level === currentToolLevel ? 'current' : ''}}"
+          data-level="{{item.level}}"
+          bindtap="onSelectTool"
+        >
+          <text class="tool-row-icon">{{item.icon}}</text>
+          <view class="tool-row-name">{{item.name}}</view>
+          <view wx:if="{{!item.unlocked}}" class="tool-row-lock muted">未解锁</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 中奖粒子（DOM 简化版） -->
+  <view wx:if="{{showParticles}}" class="particles">
+    <block wx:for="{{particleList}}" wx:key="index">
+      <view
+        class="particle"
+        style="left:{{item.x}}%; top:{{item.y}}%; background:{{item.color}}; animation-delay:{{item.delay}}ms; --dx:{{item.dx}}rpx; --dy:{{item.dy}}rpx;"
+      ></view>
+    </block>
+  </view>
+
+  <!-- 结果弹窗 -->
+  <view wx:if="{{showResultPopup}}" class="result-mask">
+    <view class="result-box pop">
+      <view wx:if="{{wonAmount > 0}}" class="result-icon">
+        <text class="{{isBigWin ? 'big-win-glow' : ''}}">{{isBigWin ? '🎉' : '🎊'}}</text>
+      </view>
+      <view wx:elif="{{isNearMiss}}" class="result-icon">😩</view>
+      <view wx:else class="result-icon">💔</view>
+
+      <view class="result-title">{{resultTitle}}</view>
+      <view wx:if="{{wonAmount > 0}}" class="result-amount gold pop">+{{wonAmount}}</view>
+      <view wx:elif="{{isNearMiss}}" class="result-subtitle warning">差一点就中了！</view>
+      <view wx:else class="result-subtitle muted">下次一定行</view>
+
+      <view class="result-balance muted">余额 💰 {{coinBalance}}</view>
+
+      <view class="result-actions">
+        <view wx:if="{{showShare}}" class="btn-primary" open-type="share" bindtap="onShareClick">
+          🎁 分享好友
+        </view>
+        <view
+          wx:if="{{canRebuy && !mustShare}}"
+          class="btn-primary"
+          bindtap="onRebuy"
+        >
+          再刮一张
+        </view>
+        <view class="btn-secondary" bindtap="goBack">返回主页</view>
+      </view>
+    </view>
+  </view>
+
+</view>

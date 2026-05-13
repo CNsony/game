@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="marbleBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0A0608"/>
+      <stop offset="40%" stop-color="#2D1F0B"/>
+      <stop offset="100%" stop-color="#1A1208"/>
+    </linearGradient>
+    <radialGradient id="chandelier" cx="0.5" cy="0.15" r="0.4">
+      <stop offset="0%" stop-color="#FFE89C" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FFE89C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="50%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#B8860B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景大理石 -->
+  <rect width="750" height="1000" fill="url(#marbleBg)"/>
+
+  <!-- 大理石纹理（淡金线条） -->
+  <g stroke="#FFD700" stroke-width="0.5" opacity="0.15" fill="none">
+    <path d="M0,200 Q200,180 400,220 T750,210"/>
+    <path d="M0,350 Q150,330 350,360 T750,345"/>
+    <path d="M0,500 Q200,510 450,495 T750,505"/>
+    <path d="M0,650 Q200,665 400,648 T750,660"/>
+    <path d="M0,800 Q250,790 500,810 T750,800"/>
+  </g>
+
+  <!-- 顶部金色穹顶光晕 -->
+  <ellipse cx="375" cy="150" rx="400" ry="150" fill="url(#chandelier)"/>
+
+  <!-- 水晶吊灯 -->
+  <g transform="translate(375,100)">
+    <line x1="0" y1="-40" x2="0" y2="40" stroke="#FFD700" stroke-width="2"/>
+    <circle cx="0" cy="50" r="18" fill="url(#goldGrad)"/>
+    <path d="M-30,40 L0,70 L30,40 L0,80 Z" fill="#FFE89C" opacity="0.85"/>
+    <circle cx="-25" cy="65" r="4" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="25" cy="65" r="4" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="0" cy="78" r="3" fill="#FFFFFF" opacity="0.9"/>
+  </g>
+
+  <!-- 大理石柱 ×2 -->
+  <g>
+    <!-- 左柱 -->
+    <rect x="60" y="280" width="50" height="500" fill="#3D2A12"/>
+    <rect x="55" y="275" width="60" height="20" fill="url(#goldGrad)"/>
+    <rect x="55" y="775" width="60" height="20" fill="url(#goldGrad)"/>
+    <rect x="65" y="295" width="6" height="480" fill="#FFD700" opacity="0.3"/>
+    <rect x="98" y="295" width="6" height="480" fill="#FFD700" opacity="0.3"/>
+
+    <!-- 右柱 -->
+    <rect x="640" y="280" width="50" height="500" fill="#3D2A12"/>
+    <rect x="635" y="275" width="60" height="20" fill="url(#goldGrad)"/>
+    <rect x="635" y="775" width="60" height="20" fill="url(#goldGrad)"/>
+    <rect x="645" y="295" width="6" height="480" fill="#FFD700" opacity="0.3"/>
+    <rect x="678" y="295" width="6" height="480" fill="#FFD700" opacity="0.3"/>
+  </g>
+
+  <!-- 中央门 / 拱形 -->
+  <path d="M170,780 L170,420 Q170,260 375,260 Q580,260 580,420 L580,780 Z"
+        fill="#1A1208" stroke="url(#goldGrad)" stroke-width="6"/>
+
+  <!-- 拱顶徽章 -->
+  <circle cx="375" cy="320" r="40" fill="#1A1208" stroke="#FFD700" stroke-width="4"/>
+  <text x="375" y="332" text-anchor="middle" font-size="42" fill="#FFD700">♛</text>
+
+  <!-- VIP 字样 -->
+  <text x="375" y="450" text-anchor="middle" font-size="38" font-weight="bold" fill="#FFD700" letter-spacing="6" font-family="serif">V · I · P</text>
+  <line x1="290" y1="470" x2="460" y2="470" stroke="#FFD700" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- 中央天鹅绒帘幕 -->
+  <path d="M200,500 Q250,560 200,780 L300,780 Q280,580 300,500 Z" fill="#4A0F0F" opacity="0.85"/>
+  <path d="M450,500 Q470,580 450,780 L550,780 Q500,560 550,500 Z" fill="#4A0F0F" opacity="0.85"/>
+
+  <!-- 地面大理石格 + 反光 -->
+  <rect y="900" width="750" height="100" fill="#0A0608"/>
+  <g stroke="#FFD700" stroke-width="0.5" opacity="0.2" fill="none">
+    <line x1="0" y1="940" x2="750" y2="940"/>
+    <line x1="0" y1="970" x2="750" y2="970"/>
+    <line x1="150" y1="900" x2="150" y2="1000"/>
+    <line x1="300" y1="900" x2="300" y2="1000"/>
+    <line x1="450" y1="900" x2="450" y2="1000"/>
+    <line x1="600" y1="900" x2="600" y2="1000"/>
+  </g>
+
+  <!-- 地面反光 -->
+  <ellipse cx="375" cy="900" rx="240" ry="20" fill="#FFD700" opacity="0.18"/>
+</svg>

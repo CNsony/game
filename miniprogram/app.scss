@@ -1,0 +1,85 @@
+/* 全局样式 · v2.1 引入关卡主题系统 */
+@import "./assets/styles/themes.scss";
+
+page {
+  background: #1A1A2E;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  min-height: 100vh;
+}
+
+view, text, button {
+  box-sizing: border-box;
+}
+
+button {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  line-height: 1.4;
+}
+button::after { border: none; }
+
+.row { display: flex; flex-direction: row; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.center { justify-content: center; align-items: center; }
+.gold { color: #FFD700; }
+.muted { color: #8C8C9A; }
+.danger { color: #FF5555; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #FFD700, #FFA000);
+  color: #1A1A2E;
+  font-weight: bold;
+  border-radius: 48rpx;
+  padding: 20rpx 48rpx;
+  font-size: 30rpx;
+}
+.btn-secondary {
+  background: rgba(255,255,255,0.1);
+  color: #FFFFFF;
+  border-radius: 48rpx;
+  padding: 20rpx 48rpx;
+  font-size: 30rpx;
+}
+.btn-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* 抖动动画 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8rpx); }
+  75% { transform: translateX(8rpx); }
+}
+.shake { animation: shake 0.3s ease-in-out; }
+
+/* 脉冲动画 */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.6); }
+  50% { transform: scale(1.05); box-shadow: 0 0 16rpx 6rpx rgba(255, 215, 0, 0.2); }
+}
+.pulse { animation: pulse 1.5s ease-in-out infinite; }
+
+/* 传说光效 */
+@keyframes shine {
+  0%, 100% { box-shadow: 0 0 12rpx 2rpx rgba(255, 215, 0, 0.6); }
+  50% { box-shadow: 0 0 28rpx 8rpx rgba(255, 215, 0, 0.95); }
+}
+.legendary-glow { animation: shine 1s ease-in-out infinite; }
+
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop { animation: pop 0.3s ease-out forwards; }
+
+@keyframes fall {
+  0% { transform: translateY(-80rpx); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(160rpx); opacity: 0; }
+}
+.coin-fall { animation: fall 0.8s ease-in forwards; }

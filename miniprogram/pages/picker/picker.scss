@@ -1,0 +1,164 @@
+@import "../../assets/styles/themes.scss";
+
+.picker {
+  min-height: 100vh;
+  padding: 0 24rpx 60rpx;
+  background: linear-gradient(180deg, #0F0F1E, #1A1A2E);
+}
+
+/* 顶栏 */
+.top-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  margin: 0 -24rpx;
+  padding-left: 24rpx;
+  padding-right: 24rpx;
+  background: rgba(0,0,0,0.4);
+}
+.back-btn {
+  font-size: 44rpx;
+  width: 64rpx; height: 64rpx;
+  display: flex; align-items: center; justify-content: center;
+  color: #FFD700;
+}
+.title {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center; gap: 8rpx;
+}
+.title-icon { font-size: 36rpx; }
+.title-name { font-size: 30rpx; font-weight: bold; }
+.coin { font-size: 26rpx; }
+
+/* 保底 */
+.pity-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 24rpx 8rpx;
+  border-bottom: 1rpx dashed rgba(255,215,0,0.2);
+}
+.pity-label { font-size: 22rpx; color: #BBB; }
+.pity-dots { display: flex; gap: 8rpx; flex: 1; }
+.dot {
+  width: 20rpx; height: 20rpx;
+  border-radius: 50%;
+  border: 2rpx solid #555;
+  background: transparent;
+}
+.dot.filled {
+  background: #FFD700;
+  border-color: #FFD700;
+  box-shadow: 0 0 8rpx rgba(255,215,0,0.6);
+}
+.dot.pulse { animation: dotPulse 1.2s ease-in-out infinite; }
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+.pity-tip { font-size: 22rpx; }
+.gold { color: #FFD700; }
+.danger { color: #FF5555; }
+.muted { color: #888; }
+
+.section-title {
+  font-size: 26rpx;
+  color: #BBB;
+  margin: 24rpx 4rpx 16rpx;
+  letter-spacing: 2rpx;
+}
+.section-title.gold { color: #FFD700; }
+
+/* 卡片网格 */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+.card {
+  position: relative;
+  background: linear-gradient(160deg, #2C2C44, #1A1A2E);
+  border: 2rpx solid var(--accent, #FFD700);
+  border-radius: 20rpx;
+  padding: 24rpx 16rpx;
+  text-align: center;
+  transition: transform 0.15s;
+}
+.card-tag {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  font-size: 16rpx;
+  color: var(--accent, #FFD700);
+  background: rgba(0,0,0,0.4);
+  padding: 4rpx 10rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid var(--accent, #FFD700);
+  font-weight: bold;
+}
+.card:active { transform: scale(0.97); }
+.card.unaffordable { opacity: 0.55; }
+
+.card-icon { font-size: 64rpx; margin-bottom: 12rpx; }
+.card-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #FFF;
+  margin-bottom: 8rpx;
+}
+.card-price {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 4rpx;
+}
+.card-meta { font-size: 22rpx; margin-bottom: 2rpx; }
+.card-rtp { font-size: 18rpx; }
+
+/* 传说卡 */
+.legend-card {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #2D1B00, #1A1A2E);
+  border: 2rpx solid #FFD700;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-top: 4rpx;
+}
+.legend-card.disabled {
+  opacity: 0.45;
+  animation: none !important;
+}
+.legend-left { padding-right: 16rpx; }
+.legend-icon { font-size: 72rpx; }
+.legend-mid { flex: 1; }
+.legend-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FFD700;
+  margin-bottom: 6rpx;
+}
+.legend-meta { font-size: 22rpx; color: #DDD; }
+.legend-price {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.footer-tip {
+  text-align: center;
+  font-size: 22rpx;
+  margin-top: 32rpx;
+  padding: 0 20rpx;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8rpx); }
+  75% { transform: translateX(8rpx); }
+}
+.shake { animation: shake 0.3s ease-in-out; }
+
+@keyframes shine {
+  0%, 100% { box-shadow: 0 0 12rpx 2rpx rgba(255, 215, 0, 0.6); }
+  50% { box-shadow: 0 0 28rpx 8rpx rgba(255, 215, 0, 0.95); }
+}
+.legendary-glow { animation: shine 1.5s ease-in-out infinite; }

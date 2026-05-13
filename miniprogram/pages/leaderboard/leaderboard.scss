@@ -1,0 +1,212 @@
+.leaderboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0A0608 0%, #1A1208 100%);
+  padding-bottom: 180rpx;
+}
+
+/* 顶栏 */
+.top-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: rgba(0,0,0,0.6);
+}
+.back-btn {
+  font-size: 44rpx;
+  width: 64rpx; height: 64rpx;
+  display: flex; align-items: center; justify-content: center;
+  color: #FFD700;
+}
+.title {
+  flex: 1;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FFD700;
+}
+.my-province {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  background: rgba(255,215,0,0.12);
+  padding: 8rpx 16rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid rgba(255,215,0,0.3);
+}
+.province-emoji { font-size: 28rpx; }
+.province-name { font-size: 22rpx; color: #FFE89C; }
+.change-icon { font-size: 22rpx; color: #888; }
+
+/* 横幅 */
+.banner {
+  text-align: center;
+  padding: 32rpx 0 24rpx;
+}
+.banner-label { font-size: 24rpx; color: #888; }
+.banner-num {
+  display: block;
+  font-size: 64rpx;
+  font-weight: bold;
+  margin: 8rpx 0;
+  text-shadow: 0 0 24rpx rgba(255,215,0,0.5);
+  letter-spacing: -2rpx;
+}
+.banner-suffix { font-size: 22rpx; color: #BBB; }
+
+/* 列表 */
+.list {
+  flex: 1;
+  padding: 0 16rpx;
+}
+.row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 16rpx;
+  margin-bottom: 8rpx;
+  background: rgba(255,255,255,0.03);
+  border-radius: 16rpx;
+  gap: 16rpx;
+}
+.row-top {
+  background: rgba(255,215,0,0.06);
+  border: 1rpx solid rgba(255,215,0,0.2);
+}
+.row-me {
+  background: rgba(255,215,0,0.2) !important;
+  border: 2rpx solid #FFD700 !important;
+}
+.rank {
+  width: 64rpx;
+  text-align: center;
+}
+.medal { font-size: 44rpx; }
+.rank-num {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #BBB;
+}
+.emoji { font-size: 40rpx; }
+.info { flex: 1; }
+.name {
+  font-size: 28rpx;
+  color: #FFF;
+  font-weight: bold;
+}
+.count { font-size: 20rpx; margin-top: 2rpx; }
+.value {
+  font-size: 28rpx;
+  font-weight: bold;
+  text-shadow: 0 0 8rpx rgba(255,215,0,0.3);
+}
+
+/* 我的卡（吸底） */
+.me-card {
+  position: fixed;
+  left: 16rpx;
+  right: 16rpx;
+  bottom: 24rpx;
+  background: linear-gradient(135deg, rgba(255,215,0,0.95), rgba(184,134,11,0.95));
+  color: #1A1208;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.5);
+  z-index: 10;
+}
+.me-rank { text-align: center; min-width: 100rpx; }
+.me-rank-label { font-size: 18rpx; color: #2D1F0B; display: block; }
+.me-rank-num {
+  font-size: 32rpx;
+  font-weight: bold;
+  display: block;
+  margin-top: 2rpx;
+  color: #1A1208 !important;
+  text-shadow: none;
+}
+.me-mid { flex: 1; display: flex; align-items: center; gap: 12rpx; }
+.me-mid .name { color: #1A1208; }
+.me-mid .count { color: rgba(26,18,8,0.7); }
+.me-value {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #1A1208 !important;
+  text-shadow: none;
+}
+
+/* 省份选择弹窗 */
+.picker-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+.picker {
+  width: 100%;
+  background: #1A1208;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 32rpx 24rpx 40rpx;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+.picker-title {
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FFD700;
+}
+.picker-sub {
+  text-align: center;
+  font-size: 22rpx;
+  margin: 8rpx 0 20rpx;
+}
+.picker-list {
+  flex: 1;
+  max-height: 60vh;
+}
+.picker-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: rgba(255,255,255,0.03);
+  margin-bottom: 8rpx;
+  border-radius: 12rpx;
+  gap: 16rpx;
+}
+.picker-row.selected {
+  background: rgba(255,215,0,0.15);
+  border: 1rpx solid #FFD700;
+}
+.picker-emoji { font-size: 36rpx; }
+.picker-name { flex: 1; font-size: 28rpx; color: #FFF; }
+.picker-check { font-size: 32rpx; }
+.picker-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+.btn-primary, .btn-secondary {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #FFD700, #B8860B);
+  color: #1A1208;
+}
+.btn-secondary {
+  background: rgba(255,255,255,0.1);
+  color: #FFF;
+}
+
+.muted { color: #888; }
+.gold { color: #FFD700; }

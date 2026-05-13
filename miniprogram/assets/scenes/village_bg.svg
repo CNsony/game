@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- 天空渐变 -->
+  <defs>
+    <linearGradient id="skyV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF3D6"/>
+      <stop offset="60%" stop-color="#FFD9A5"/>
+      <stop offset="100%" stop-color="#E5B97A"/>
+    </linearGradient>
+    <linearGradient id="groundV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A88E5F"/>
+      <stop offset="100%" stop-color="#6E5734"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="750" height="600" fill="url(#skyV)"/>
+
+  <!-- 太阳 -->
+  <circle cx="600" cy="180" r="50" fill="#FFE89C" opacity="0.7"/>
+  <circle cx="600" cy="180" r="80" fill="#FFE89C" opacity="0.3"/>
+
+  <!-- 远山 -->
+  <path d="M0,500 Q150,380 280,460 Q420,360 580,440 Q670,400 750,460 L750,600 L0,600 Z" fill="#8B7355" opacity="0.7"/>
+  <path d="M0,540 Q200,440 380,510 Q550,460 750,520 L750,600 L0,600 Z" fill="#6B5640" opacity="0.85"/>
+
+  <!-- 地面 -->
+  <rect y="600" width="750" height="400" fill="url(#groundV)"/>
+
+  <!-- 土路 -->
+  <path d="M260,1000 Q360,800 380,600 L420,600 Q400,820 530,1000 Z" fill="#C9A06A"/>
+
+  <!-- 小卖铺主体 -->
+  <rect x="150" y="380" width="450" height="320" fill="#5C4A32"/>
+  <rect x="150" y="380" width="450" height="10" fill="#3E2F1A"/>
+  <!-- 屋顶 -->
+  <path d="M120,390 L375,260 L630,390 Z" fill="#3E2F1A"/>
+  <path d="M120,390 L375,260 L375,275 L130,400 Z" fill="#2A1F10"/>
+  <!-- 招牌 -->
+  <rect x="200" y="430" width="350" height="55" fill="#D4A574" stroke="#3E2F1A" stroke-width="3"/>
+  <text x="375" y="470" text-anchor="middle" font-size="32" font-weight="bold" fill="#1A1A2E" font-family="sans-serif">小 卖 铺</text>
+  <!-- 门 -->
+  <rect x="320" y="550" width="110" height="150" fill="#2A1F10"/>
+  <rect x="320" y="550" width="110" height="150" fill="none" stroke="#1A1208" stroke-width="3"/>
+  <rect x="370" y="620" width="6" height="10" fill="#D4A574"/>
+  <!-- 窗 -->
+  <rect x="190" y="540" width="90" height="90" fill="#88AABB" stroke="#3E2F1A" stroke-width="4"/>
+  <line x1="235" y1="540" x2="235" y2="630" stroke="#3E2F1A" stroke-width="3"/>
+  <line x1="190" y1="585" x2="280" y2="585" stroke="#3E2F1A" stroke-width="3"/>
+  <rect x="470" y="540" width="90" height="90" fill="#88AABB" stroke="#3E2F1A" stroke-width="4"/>
+  <line x1="515" y1="540" x2="515" y2="630" stroke="#3E2F1A" stroke-width="3"/>
+  <line x1="470" y1="585" x2="560" y2="585" stroke="#3E2F1A" stroke-width="3"/>
+
+  <!-- 路灯 -->
+  <rect x="80" y="500" width="6" height="200" fill="#3E2F1A"/>
+  <circle cx="83" cy="490" r="14" fill="#FFE89C"/>
+
+  <!-- 草丛 -->
+  <ellipse cx="60" cy="800" rx="40" ry="12" fill="#6B7F40"/>
+  <ellipse cx="700" cy="820" rx="50" ry="14" fill="#6B7F40"/>
+  <ellipse cx="650" cy="780" rx="30" ry="10" fill="#7A8F4C"/>
+
+  <!-- 鸡（点缀） -->
+  <ellipse cx="120" cy="850" rx="14" ry="10" fill="#FFFFFF"/>
+  <circle cx="130" cy="842" r="6" fill="#FFFFFF"/>
+  <path d="M132,840 L138,838 L132,843 Z" fill="#FF6B35"/>
+</svg>

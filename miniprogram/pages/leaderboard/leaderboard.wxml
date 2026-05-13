@@ -1,0 +1,81 @@
+<view class="leaderboard">
+
+  <!-- 顶栏 -->
+  <view class="top-bar">
+    <view class="back-btn" bindtap="goBack">←</view>
+    <view class="title">🏆 省份风云榜</view>
+    <view class="my-province" bindtap="onTapChangeProvince">
+      <text wx:if="{{myProvince}}" class="province-emoji">{{myProvince.emoji}}</text>
+      <text class="province-name">{{myProvince ? myProvince.name : '选省份'}}</text>
+      <text class="change-icon">↻</text>
+    </view>
+  </view>
+
+  <!-- 全国总参与 -->
+  <view class="banner">
+    <text class="banner-label">全国总参与</text>
+    <text class="banner-num gold">{{totalPlayersDisplay}}</text>
+    <text class="banner-suffix">人正在玩</text>
+  </view>
+
+  <!-- 榜单 -->
+  <scroll-view scroll-y class="list" enhanced show-scrollbar="{{false}}">
+    <block wx:for="{{items}}" wx:key="code">
+      <view class="row {{item.code === myProvinceCode ? 'row-me' : ''}} {{item.rank <= 3 ? 'row-top' : ''}}">
+        <view class="rank">
+          <text wx:if="{{item.rank === 1}}" class="medal">🥇</text>
+          <text wx:elif="{{item.rank === 2}}" class="medal">🥈</text>
+          <text wx:elif="{{item.rank === 3}}" class="medal">🥉</text>
+          <text wx:else class="rank-num">{{item.rank}}</text>
+        </view>
+        <text class="emoji">{{item.emoji}}</text>
+        <view class="info">
+          <view class="name">{{item.name}}{{item.code === myProvinceCode ? ' · 我' : ''}}</view>
+          <view class="count muted">{{item.playerCountDisplay}} 人</view>
+        </view>
+        <view class="value gold">{{item.displayValueText}}</view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- 我的卡 (fixed bottom) -->
+  <view wx:if="{{myRow}}" class="me-card">
+    <view class="me-rank">
+      <text class="me-rank-label muted">我的排名</text>
+      <text class="me-rank-num gold">第 {{myRow.rank}} 名</text>
+    </view>
+    <view class="me-mid">
+      <text class="emoji">{{myRow.emoji}}</text>
+      <view class="info">
+        <view class="name">{{myRow.fullName}}</view>
+        <view class="count muted">我贡献 {{myContribution}} 金币</view>
+      </view>
+    </view>
+    <view class="me-value gold">{{myRow.displayValueText}}</view>
+  </view>
+
+  <!-- 选省份弹窗 -->
+  <view wx:if="{{showPicker}}" class="picker-mask" bindtap="closePicker">
+    <view class="picker" catchtap="">
+      <view class="picker-title">选择您的家乡</view>
+      <view class="picker-sub muted">每月只能修改一次</view>
+      <scroll-view scroll-y class="picker-list">
+        <view
+          wx:for="{{allProvinces}}" wx:key="code"
+          class="picker-row {{item.code === selectedCode ? 'selected' : ''}}"
+          data-code="{{item.code}}"
+          bindtap="onPickProvince"
+        >
+          <text class="picker-emoji">{{item.emoji}}</text>
+          <text class="picker-name">{{item.name}}</text>
+          <text wx:if="{{item.code === selectedCode}}" class="picker-check gold">✓</text>
+        </view>
+      </scroll-view>
+      <view class="picker-actions">
+        <view class="btn-secondary" bindtap="closePicker">取消</view>
+        <view class="btn-primary" bindtap="confirmProvince">确定</view>
+      </view>
+    </view>
+  </view>
+
+</view>

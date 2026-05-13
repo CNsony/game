@@ -1,0 +1,237 @@
+@import "../../assets/styles/themes.scss";
+
+.home {
+  min-height: 100vh;
+  padding: 24rpx 28rpx 60rpx;
+  background: linear-gradient(180deg, #0A0608 0%, #1A1208 100%);
+}
+
+/* 顶栏 */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 0 24rpx;
+}
+.user { display: flex; align-items: center; gap: 16rpx; }
+.avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFD700, #B8860B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+}
+.nickname { font-size: 30rpx; font-weight: bold; }
+.user-sub { font-size: 22rpx; margin-top: 2rpx; }
+.settings-btn {
+  width: 64rpx; height: 64rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32rpx; color: #888;
+}
+
+/* 余额块 */
+.balance-block {
+  text-align: center;
+  padding: 40rpx 0 32rpx;
+}
+.balance-label { font-size: 24rpx; }
+.balance-num {
+  display: flex; align-items: center; justify-content: center; gap: 12rpx;
+  margin-top: 8rpx;
+}
+.coin-icon { font-size: 56rpx; }
+.balance-num .num {
+  font-size: 96rpx;
+  font-weight: bold;
+  letter-spacing: -2rpx;
+  text-shadow: 0 0 32rpx rgba(255,215,0,0.4);
+}
+
+/* 通用卡片 */
+.card {
+  background: rgba(255,255,255,0.04);
+  border-radius: 24rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 24rpx;
+  border: 1rpx solid rgba(255,215,0,0.15);
+}
+.card-label {
+  font-size: 24rpx;
+  margin-bottom: 16rpx;
+  letter-spacing: 2rpx;
+}
+
+/* 当前关卡卡片 */
+.current-level-card .level-row {
+  display: flex; align-items: center; gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+.level-icon { font-size: 72rpx; }
+.level-text { flex: 1; }
+.level-name { font-size: 32rpx; font-weight: bold; }
+.level-meta { font-size: 22rpx; margin-top: 4rpx; }
+.enter-btn {
+  background: linear-gradient(135deg, #FFD700, #B8860B);
+  color: #1A1208;
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 48rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+.enter-btn:active { opacity: 0.7; }
+
+/* 统计 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8rpx;
+  margin-bottom: 20rpx;
+}
+.stat-cell {
+  text-align: center;
+  padding: 16rpx 4rpx;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12rpx;
+}
+.stat-num {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+.stat-label { font-size: 20rpx; margin-top: 6rpx; }
+
+.tier-bar {
+  display: flex;
+  height: 14rpx;
+  border-radius: 7rpx;
+  overflow: hidden;
+  background: rgba(255,255,255,0.05);
+  margin-top: 12rpx;
+}
+.tier-seg { height: 100%; transition: width 0.4s; }
+.tier-jackpot { background: #FFD700; }
+.tier-big { background: #FF9800; }
+.tier-normal { background: #4CAF50; }
+.tier-near { background: #9C27B0; }
+.tier-lose { background: #555; }
+
+.tier-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  color: #BBB;
+}
+.legend-item { display: flex; align-items: center; gap: 6rpx; }
+.dot {
+  width: 14rpx; height: 14rpx; border-radius: 50%;
+}
+
+/* 解锁进度 */
+.unlock-card { border-color: rgba(255,215,0,0.4); }
+.unlock-target {
+  display: flex; align-items: center; gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+.next-icon { font-size: 48rpx; }
+.next-name { font-size: 30rpx; font-weight: bold; color: #FFD700; }
+.progress-row {
+  display: flex; justify-content: space-between;
+  font-size: 22rpx; color: #BBB;
+  margin: 12rpx 0 6rpx;
+}
+.progress-val { color: #FFFFFF; }
+.progress-bar {
+  height: 12rpx;
+  background: rgba(255,255,255,0.08);
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FFD700, #FF6B35);
+  transition: width 0.4s;
+}
+.unlock-ready {
+  margin-top: 16rpx;
+  text-align: center;
+  color: #FFD700;
+  font-weight: bold;
+  font-size: 24rpx;
+  animation: blink 1.2s ease-in-out infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.max-level-card .max-text {
+  text-align: center;
+  font-size: 26rpx;
+  color: #FFD700;
+  padding: 12rpx 0;
+}
+
+/* 省份榜入口 */
+.lb-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-color: rgba(255,215,0,0.3);
+  background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(184,134,11,0.05));
+}
+.lb-left { display: flex; align-items: center; gap: 16rpx; }
+.lb-icon { font-size: 56rpx; }
+.lb-title { font-size: 28rpx; font-weight: bold; color: #FFD700; }
+.lb-sub { font-size: 22rpx; margin-top: 4rpx; }
+.lb-arrow { font-size: 36rpx; }
+
+/* 关卡导航 */
+.level-nav {
+  margin-top: 24rpx;
+  padding: 0 4rpx;
+}
+.nav-list {
+  display: flex;
+  gap: 16rpx;
+  overflow-x: auto;
+  padding: 8rpx 0;
+}
+.nav-item {
+  flex: 0 0 140rpx;
+  background: rgba(255,255,255,0.04);
+  border: 2rpx solid transparent;
+  border-radius: 16rpx;
+  padding: 20rpx 8rpx;
+  text-align: center;
+  position: relative;
+}
+.nav-item.current {
+  border-color: #FFD700;
+  background: rgba(255,215,0,0.12);
+}
+.nav-item.locked { opacity: 0.4; }
+.nav-icon { font-size: 48rpx; display: block; }
+.nav-name { font-size: 22rpx; margin-top: 6rpx; }
+.nav-lock {
+  position: absolute;
+  top: 8rpx; right: 8rpx;
+  font-size: 20rpx;
+}
+
+.footer-tip {
+  text-align: center;
+  font-size: 20rpx;
+  margin-top: 32rpx;
+  padding: 0 20rpx;
+  line-height: 1.6;
+}
+
+.muted { color: #888; }
+.gold { color: #FFD700; }

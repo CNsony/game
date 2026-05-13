@@ -1,0 +1,197 @@
+/* ==========================================================================
+   关卡主题系统 · v2.1
+   每关一组 CSS 变量 + 程序化渐变背景 + 边框/按钮色板
+   用法：
+     <view class="theme-village">...</view>
+     <view class="theme-city">...</view>
+     <view class="theme-metro">...</view>
+   美术资源接入后，把 --scene-bg-image 改成真图片 URL 即可
+   ========================================================================== */
+
+/* 通用变量（不分关卡） */
+:root {
+  --gold: #FFD700;
+  --gold-dark: #CC9900;
+  --ink: #1A1A2E;
+  --paper: #FFFFFF;
+  --coating: #A0A0AA;
+  --success: #4CAF50;
+  --warn: #FF9800;
+  --danger: #F44336;
+}
+
+/* ==========================
+   L1 · 村口小卖铺
+   主题：暖土黄 + 复古木色 + 阳光感
+   ========================== */
+.theme-village {
+  --scene-primary: #7B5A3E;       /* 木色 */
+  --scene-secondary: #D4A574;     /* 招牌色 */
+  --scene-accent: #FFD06B;        /* 阳光黄 */
+  --scene-text: #3E2F1A;
+  --scene-text-light: #FFF3D6;
+
+  /* 程序化背景：远山土路渐变 */
+  --scene-bg-image: linear-gradient(
+    180deg,
+    #FFF3D6 0%,           /* 天空米黄 */
+    #FFD9A5 35%,          /* 黄昏过渡 */
+    #C9A06A 60%,          /* 远山 */
+    #A88E5F 75%,          /* 土路 */
+    #6E5734 100%          /* 泥地 */
+  );
+
+  /* 卡牌边框/按钮色 */
+  --card-border: #D4A574;
+  --card-bg: #FFF8E8;
+  --button-bg: linear-gradient(135deg, #D4A574, #A88E5F);
+
+  /* NPC 气泡 */
+  --bubble-bg: #FFF8E8;
+  --bubble-border: #7B5A3E;
+}
+
+/* ==========================
+   L2 · 街角彩票店
+   主题：城市霓虹 + 紫蓝色调 + 现代感
+   ========================== */
+.theme-city {
+  --scene-primary: #3E5A7B;
+  --scene-secondary: #6A4D9C;
+  --scene-accent: #00D9FF;        /* 霓虹青 */
+  --scene-text: #FFFFFF;
+  --scene-text-light: #E0D5FF;
+
+  /* 程序化背景：夜景+霓虹 */
+  --scene-bg-image: linear-gradient(
+    180deg,
+    #1A1A3E 0%,           /* 夜空 */
+    #2D2D5C 30%,          /* 城市轮廓 */
+    #3E3E6E 55%,          /* 楼宇 */
+    #5A4A8E 78%,          /* 灯光过渡 */
+    #2A2050 100%          /* 街面 */
+  );
+
+  --card-border: #6A4D9C;
+  --card-bg: rgba(255,255,255,0.95);
+  --button-bg: linear-gradient(135deg, #6A4D9C, #00D9FF);
+
+  --bubble-bg: #FFFFFF;
+  --bubble-border: #6A4D9C;
+}
+
+/* ==========================
+   L3 · 都会贵宾厅
+   主题：大理石金 + 黑色奢华 + 仪式感
+   ========================== */
+.theme-metro {
+  --scene-primary: #B8860B;       /* 古金 */
+  --scene-secondary: #4A3520;
+  --scene-accent: #FFD700;
+  --scene-text: #FFFFFF;
+  --scene-text-light: #FFE9B8;
+
+  --scene-bg-image: linear-gradient(
+    180deg,
+    #1A1208 0%,           /* 黑色穹顶 */
+    #2D1F0B 25%,
+    #3D2A12 50%,          /* 大理石暗部 */
+    #5A4520 75%,
+    #1A1208 100%          /* 地面阴影 */
+  ),
+  radial-gradient(
+    ellipse at center,
+    rgba(255, 215, 0, 0.15) 0%,
+    transparent 50%
+  );
+
+  --card-border: #FFD700;
+  --card-bg: linear-gradient(160deg, #2D1F0B, #1A1208);
+  --button-bg: linear-gradient(135deg, #FFD700, #B8860B);
+
+  --bubble-bg: #1A1208;
+  --bubble-border: #FFD700;
+}
+
+/* ==========================
+   L4 / L5 预留占位（v2.2+）
+   ========================== */
+.theme-airport {
+  --scene-primary: #2EAEEE;
+  --scene-secondary: #FFFFFF;
+  --scene-accent: #FF6B6B;
+  --scene-bg-image: linear-gradient(180deg, #87CEEB 0%, #4A90E2 50%, #FFFFFF 100%);
+}
+.theme-peak {
+  --scene-primary: #C71585;
+  --scene-secondary: #4B0082;
+  --scene-accent: #FFD700;
+  --scene-bg-image:
+    radial-gradient(circle at 30% 20%, rgba(255,215,0,0.4), transparent 50%),
+    linear-gradient(135deg, #0A0118 0%, #4B0082 50%, #C71585 100%);
+}
+
+/* ==========================
+   场景容器通用样式
+   ========================== */
+.scene-stage {
+  position: relative;
+  width: 100%;
+  min-height: 60vh;
+  background-image: var(--scene-bg-image);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  border-radius: 16rpx;
+}
+
+/* 老板对话气泡通用样式 */
+.npc-bubble {
+  background: var(--bubble-bg);
+  color: var(--scene-text);
+  border: 2rpx solid var(--bubble-border);
+  border-radius: 16rpx 16rpx 16rpx 4rpx;
+  padding: 16rpx 24rpx;
+  font-size: 26rpx;
+  max-width: 480rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.25);
+  position: relative;
+}
+.npc-bubble::after {
+  content: '';
+  position: absolute;
+  left: -2rpx;
+  bottom: -14rpx;
+  border: 8rpx solid transparent;
+  border-top-color: var(--bubble-border);
+  border-right-color: var(--bubble-border);
+}
+
+/* 关卡解锁仪式 - 全屏暗化层 */
+.unlock-veil {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: veilIn 0.6s ease-out;
+}
+@keyframes veilIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleUp {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.unlock-title {
+  font-size: 60rpx;
+  font-weight: bold;
+  color: var(--gold);
+  text-shadow: 0 0 40rpx rgba(255, 215, 0, 0.8);
+  animation: scaleUp 0.8s ease-out;
+}
